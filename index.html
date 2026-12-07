@@ -221,7 +221,8 @@ const TILES = {
  44:['Omni-Channel-Status','Your Omni-Channel Status'],
  45:['Support-Performance-Dashboard-guide','Reading the Support Performance Dashboard'],
  46:['UAT-cases','UAT Cases: Route, Don’t Fix'],
- 47:['Express-Critical-business-hours','Express & Critical Cases: Business Hours']
+ 47:['Express-Critical-business-hours','Express & Critical Cases: Business Hours'],
+ 48:['SSL-certificate-cases','SSL Certificate Cases']
 };
 const LEVELS = [
  {id:'l1', n:1, name:'First Steps', sub:'Your role, Teams etiquette, the proxy, how cases begin, and the habits that make you reliable.', tiles:[1,7], color:'green'},
@@ -232,7 +233,7 @@ const LEVELS = [
  {id:'l6', n:6, name:'Daily Procedures', sub:'Call invites, the Support inbox, the email shift, Salesforce outages, and invoices.', tiles:[28,32], color:'teal'},
  {id:'l7', n:7, name:'Escalations and On-Call', sub:'PDRs, MAP calls, and the on-call procedure.', tiles:[33,35], color:'navy'},
  {id:'l8', n:8, name:'Platform Tools', sub:'Directive Tags, Project Scope, Live Edit, Memory Manager, and the App A.', tiles:[36,40], color:'purple'},
- {id:'l9', n:9, name:'High Stakes', sub:'The P1 outage process, API job IDs, security issues for SecOps, your Omni-Channel status, your performance numbers, UAT cases, and Express and Critical cases.', tiles:[41,47], color:'red'}
+ {id:'l9', n:9, name:'High Stakes', sub:'The P1 outage process, API job IDs, security issues for SecOps, your Omni-Channel status, your performance numbers, UAT cases, Express and Critical cases, and SSL certificates.', tiles:[41,48], color:'red'}
 ];
 const TF = ['True', 'False'];
 const Q = [
@@ -399,6 +400,13 @@ const Q = [
  {t:46, k:'mc', q:'What’s the difference between QA and UAT?', o:['QA is MotionPoint’s internal check. UAT is the customer checking it meets their business needs','They’re two names for the same thing','UAT happens after Go-Live','QA is done by the customer'], a:0, w:'Our QA team validates the solution. During UAT, the customer tests the translated site before Go-Live and approves it for launch.'},
  {t:46, k:'mc', q:'During UAT, the customer replies: “When will this be fixed?” Who answers?', o:['The PM, who handles all customer communication during UAT','You, with your best estimate','The PE assigned to the fix','Nobody, UAT questions aren’t answered'], a:0, w:'Don’t promise fixes or dates. Make sure the assigned team and the PM see it. The PM handles all customer communication during UAT.'},
  {t:46, k:'mc', q:'The MPD email notes say “MTPE during the IC; Brand Adaptive once in maintenance.” What does IC mean?', o:['Initial Conversion: the site’s existing content translated for the first time','Internal Case','Incident Closure','Invoice Credit'], a:0, w:'During the Initial Conversion, MTPE is used: machine translation, reviewed and edited by human linguists. In maintenance, new content uses Brand Adaptive.'},
+
+ // ---------- NEW: SSL Certificate Cases (#48) ----------
+ {t:48, k:'mc', q:'A customer sends a PFX certificate, and the password arrives in a separate email. Where does the password go?', o:['Copy and paste it into the App Admin chat in Teams','In an internal post on the case','In the customer-visible reply','In the case description'], a:0, w:'At any priority, the PFX password never goes in the case: no post, note or reply. It goes only in the App Admin chat in Teams (mp_it_app-admin > General).'},
+ {t:48, k:'mc', q:'The customer bought the certificate using the CSR we generated. Which format do we need?', o:['CER or CRT','PFX with a password','A ZIP of the CSR','Any format is fine'], a:0, w:'Our CSR: CER or CRT, attached to the MP+ case. If they made the CSR on their own server, we need a PFX, with the password sent separately.'},
+ {t:48, k:'mc', q:'You have the customer\'s CSR details (Type, CN, O, OU, L, ST, C). What do you do next?', o:['Post every detail for App Admin, ask about Let\'s Encrypt, and send the case to the App Admin queue as In Progress','Generate the CSR yourself','Email the details to the CXM','Close the case and wait'], a:0, w:'Whoever has the case posts the details for App Admin, asks if the account can join the Let\'s Encrypt automation, and sends it to the App Admin queue. App Admin creates the CSR and returns the case.'},
+ {t:48, k:'tf', q:'A CXM asks you how the Let\'s Encrypt automation works. You should explain it yourself.', o:TF, a:1, w:'False. Support gathers and routes. Certificate questions from a CXM or PM go to the head of App Admin, who owns it. For customer calls, the CXM invites the head of App Admin.'},
+ {t:48, k:'mc', q:'An automatic "SSL Certificate Expiring in 30 Days" case arrives. App Admin says the account is automated. What now?', o:['Internal note: already on the automated certificate, no action required. Close it.','Ask the customer for a new certificate','Send the case to the CXM','Leave it open until it expires'], a:0, w:'Most customers are automated now: those renew about every 60 days with no customer action. If the account isn\'t automated, ask if it can move; if not, the usual renewal process applies.'},
 ];
 
 </script>
