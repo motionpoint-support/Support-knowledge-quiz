@@ -223,7 +223,8 @@ const TILES = {
  46:['Support-Performance-Dashboard-guide','Reading the Support Performance Dashboard'],
  47:['UAT-cases','UAT Cases: Route, Don’t Fix'],
  48:['Express-Critical-business-hours','Express & Critical Cases: Business Hours'],
- 49:['SSL-certificate-cases','SSL Certificate Cases']
+ 49:['SSL-certificate-cases','SSL Certificate Cases'],
+ 50:['Add-Contact-to-SF-Account','Adding a Contact to a Salesforce Account']
 };
 const LEVELS = [
  {id:'l1', n:1, name:'First Steps', sub:'Your role, working on ET, Teams etiquette, the proxy, how cases begin, and the habits that make you reliable.', tiles:[1,8], color:'green'},
@@ -234,7 +235,7 @@ const LEVELS = [
  {id:'l6', n:6, name:'Daily Procedures', sub:'Call invites, the Support inbox, the email shift, Salesforce outages, and invoices.', tiles:[29,33], color:'teal'},
  {id:'l7', n:7, name:'Escalations and On-Call', sub:'PDRs, MAP calls, and the on-call procedure.', tiles:[34,36], color:'navy'},
  {id:'l8', n:8, name:'Platform Tools', sub:'Directive Tags, Project Scope, Live Edit, Memory Manager, and the App A.', tiles:[37,41], color:'purple'},
- {id:'l9', n:9, name:'High Stakes', sub:'The P1 outage process, API job IDs, security issues for SecOps, your Omni-Channel status, your performance numbers, UAT cases, Express and Critical cases, and SSL certificates.', tiles:[42,49], color:'red'}
+ {id:'l9', n:9, name:'High Stakes', sub:'The P1 outage process, API job IDs, security issues for SecOps, your Omni-Channel status, your performance numbers, UAT cases, Express and Critical cases, SSL certificates, and adding a contact in Salesforce.', tiles:[42,50], color:'red'}
 ];
 const TF = ['True', 'False'];
 const Q = [
@@ -415,6 +416,11 @@ const Q = [
  {t:49, k:'mc', q:'You have the customer\'s CSR details (Type, CN, O, OU, L, ST, C). What do you do next?', o:['Post every detail for App Admin, ask about Let\'s Encrypt, and send the case to the App Admin queue as In Progress','Generate the CSR yourself','Email the details to the CXM','Close the case and wait'], a:0, w:'Whoever has the case posts the details for App Admin, asks if the account can join the Let\'s Encrypt automation, and sends it to the App Admin queue. App Admin creates the CSR and returns the case.'},
  {t:49, k:'tf', q:'A CXM asks you how the Let\'s Encrypt automation works. You should explain it yourself.', o:TF, a:1, w:'False. Support gathers and routes. Certificate questions from a CXM or PM go to the head of App Admin, who owns it. For customer calls, the CXM invites the head of App Admin.'},
  {t:49, k:'mc', q:'An automatic "SSL Certificate Expiring in 30 Days" case arrives. App Admin says the account is automated. What now?', o:['Internal note: already on the automated certificate, no action required. Close it.','Ask the customer for a new certificate','Send the case to the CXM','Leave it open until it expires'], a:0, w:'Most customers are automated now: those renew about every 60 days with no customer action. If the account isn\'t automated, ask if it can move; if not, the usual renewal process applies.'},
+ // ---------- NEW: Adding a Contact to a Salesforce Account (#50) ----------
+ {t:50, k:'mc', q:'A CXM asks you to add a new contact to an account. Which record type do you pick?', o:['Customer','Prospect','Archived','Any of them works'], a:0, w:'Customer. A Prospect or Archived contact won\'t be able to open cases.'},
+ {t:50, k:'mc', q:'You saved the new contact, but they still can\'t open cases for their business entity. What did you miss?', o:['Related tab > Add Relationship > pick the Business Entity > Save','Changing the Account Owner','Checking Emergency Contact','Nothing: it updates overnight'], a:0, w:'Link the business entity: on the contact, open the Related tab, click Add Relationship, pick the result labeled Business Entity, and Save.'},
+ {t:50, k:'mc', q:'After clicking Enable Customer User, which User License and Profile do you pick?', o:['Customer Community Login, and MotionPoint: Customer Login User','Customer Community, and MarketFully Customer Partner','Customer Community Login, and MotionPoint: Vendors','Any license, as long as the Profile is set'], a:0, w:'Pick these two exactly: User License Customer Community Login, and Profile MotionPoint: Customer Login User. Then Save.'},
+ {t:50, k:'tf', q:'Once the customer user is enabled, the contact can open cases on the portal. Nothing else is needed.', o:TF, a:1, w:'False. Go back to MP+ with the App Launcher, open the contact, click the arrow, and Enable WebLoc Support. Check for the check mark next to Web Localization Support Access, then tell the requester.'},
 ];
 
 </script>
