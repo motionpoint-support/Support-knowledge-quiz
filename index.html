@@ -224,7 +224,8 @@ const TILES = {
  47:['UAT-cases','UAT Cases: Route, Don’t Fix'],
  48:['Express-Critical-business-hours','Express & Critical Cases: Business Hours'],
  49:['SSL-certificate-cases','SSL Certificate Cases'],
- 50:['Add-Contact-to-SF-Account','Adding a Contact to a Salesforce Account']
+ 50:['Add-Contact-to-SF-Account','Adding a Contact to a Salesforce Account'],
+ 51:['ControlCenter-Access-guidelines','ControlCenter Access for Customers']
 };
 const LEVELS = [
  {id:'l1', n:1, name:'First Steps', sub:'Your role, working on ET, Teams etiquette, the proxy, how cases begin, and the habits that make you reliable.', tiles:[1,8], color:'green'},
@@ -235,7 +236,7 @@ const LEVELS = [
  {id:'l6', n:6, name:'Daily Procedures', sub:'Call invites, the Support inbox, the email shift, Salesforce outages, and invoices.', tiles:[29,33], color:'teal'},
  {id:'l7', n:7, name:'Escalations and On-Call', sub:'PDRs, MAP calls, and the on-call procedure.', tiles:[34,36], color:'navy'},
  {id:'l8', n:8, name:'Platform Tools', sub:'Directive Tags, Project Scope, Live Edit, Memory Manager, and the App A.', tiles:[37,41], color:'purple'},
- {id:'l9', n:9, name:'High Stakes', sub:'The P1 outage process, API job IDs, security issues for SecOps, your Omni-Channel status, your performance numbers, UAT cases, Express and Critical cases, SSL certificates, and adding a contact in Salesforce.', tiles:[42,50], color:'red'}
+ {id:'l9', n:9, name:'High Stakes', sub:'The P1 outage process, API job IDs, security issues for SecOps, your Omni-Channel status, your performance numbers, UAT cases, Express and Critical cases, SSL certificates, adding a contact in Salesforce, and ControlCenter access.', tiles:[42,51], color:'red'}
 ];
 const TF = ['True', 'False'];
 const Q = [
@@ -421,6 +422,11 @@ const Q = [
  {t:50, k:'mc', q:'You saved the new contact, but they still can\'t open cases for their business entity. What did you miss?', o:['Related tab > Add Relationship > pick the Business Entity > Save','Changing the Account Owner','Checking Emergency Contact','Nothing: it updates overnight'], a:0, w:'Link the business entity: on the contact, open the Related tab, click Add Relationship, pick the result labeled Business Entity, and Save.'},
  {t:50, k:'mc', q:'After clicking Enable Customer User, which User License and Profile do you pick?', o:['Customer Community Login, and MotionPoint: Customer Login User','Customer Community, and MarketFully Customer Partner','Customer Community Login, and MotionPoint: Vendors','Any license, as long as the Profile is set'], a:0, w:'Pick these two exactly: User License Customer Community Login, and Profile MotionPoint: Customer Login User. Then Save.'},
  {t:50, k:'tf', q:'Once the customer user is enabled, the contact can open cases on the portal. Nothing else is needed.', o:TF, a:1, w:'False. Go back to MP+ with the App Launcher, open the contact, click the arrow, and Enable WebLoc Support. Check for the check mark next to Web Localization Support Access, then tell the requester.'},
+ // ---------- NEW: ControlCenter Access for Customers (#51) ----------
+ {t:51, k:'mc', q:'A customer emails asking for LiveEdit access for a new reviewer. The CXM isn\'t on the email. What do you do?', o:['Reply with the CXM in CC, create the user, and keep the CXM CC\'d until it\'s done','Create the user and reply only to the customer','Wait until the CXM writes to you','Ask the customer to contact their CXM instead'], a:0, w:'The CXM rule: CC the CXM on every email and tag them in every Post. When the customer asks directly, create it, but loop the CXM in from your first reply.'},
+ {t:51, k:'mc', q:'A new LiveEdit user will only give feedback, not edit content. Which role do you pick?', o:['Customer Employee','Customer Manager','Contractor Employee','Any role works for LiveEdit'], a:0, w:'Customer Employee: feedback only. Customer Manager: feedback and edits.'},
+ {t:51, k:'mc', q:'You created a Translation Job API user. Which group do you assign, and what else do you do?', o:['Only TRANSLATION_API_USERS, then turn on Translation API in Customer Access Management','All the customer\'s groups, nothing else','TRANSLATION_API_USERS and the Reviewers group','No group, just turn on LiveEdit'], a:0, w:'Role Customer Employee, the WebCATT Server, only the TRANSLATION_API_USERS group. Then Customer Access Management > the customer > the user > the project > Translation API ON.'},
+ {t:51, k:'tf', q:'A re-enabled user never accepted the Terms. To save time, you can accept the Terms for them.', o:TF, a:1, w:'False. Never accept the Terms for a user. Check Enabled, leave the User Status Inactive, and resend the invite with the envelope. Once they accept, the account becomes active again.'},
 ];
 
 </script>
