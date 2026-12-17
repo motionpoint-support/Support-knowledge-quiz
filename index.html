@@ -225,7 +225,8 @@ const TILES = {
  48:['Express-Critical-business-hours','Express & Critical Cases: Business Hours'],
  49:['SSL-certificate-cases','SSL Certificate Cases'],
  50:['Add-Contact-to-SF-Account','Adding a Contact to a Salesforce Account'],
- 51:['ControlCenter-Access-guidelines','ControlCenter Access for Customers']
+ 51:['ControlCenter-Access-guidelines','ControlCenter Access for Customers'],
+ 52:['Due-Dates-and-Follow-ups','Due Dates and Follow-ups']
 };
 const LEVELS = [
  {id:'l1', n:1, name:'First Steps', sub:'Your role, working on ET, Teams etiquette, the proxy, how cases begin, and the habits that make you reliable.', tiles:[1,8], color:'green'},
@@ -236,7 +237,7 @@ const LEVELS = [
  {id:'l6', n:6, name:'Daily Procedures', sub:'Call invites, the Support inbox, the email shift, Salesforce outages, and invoices.', tiles:[29,33], color:'teal'},
  {id:'l7', n:7, name:'Escalations and On-Call', sub:'PDRs, MAP calls, and the on-call procedure.', tiles:[34,36], color:'navy'},
  {id:'l8', n:8, name:'Platform Tools', sub:'Directive Tags, Project Scope, Live Edit, Memory Manager, and the App A.', tiles:[37,41], color:'purple'},
- {id:'l9', n:9, name:'High Stakes', sub:'The P1 outage process, API job IDs, security issues for SecOps, your Omni-Channel status, your performance numbers, UAT cases, Express and Critical cases, SSL certificates, adding a contact in Salesforce, and ControlCenter access.', tiles:[42,51], color:'red'}
+ {id:'l9', n:9, name:'High Stakes', sub:'The P1 outage process, API job IDs, security issues for SecOps, your Omni-Channel status, your performance numbers, UAT cases, Express and Critical cases, SSL certificates, adding a contact in Salesforce, ControlCenter access, and due dates and follow-ups.', tiles:[42,52], color:'red'}
 ];
 const TF = ['True', 'False'];
 const Q = [
@@ -427,6 +428,10 @@ const Q = [
  {t:51, k:'mc', q:'A new LiveEdit user will only give feedback, not edit content. Which role do you pick?', o:['Customer Employee','Customer Manager','Contractor Employee','Any role works for LiveEdit'], a:0, w:'Customer Employee: feedback only. Customer Manager: feedback and edits.'},
  {t:51, k:'mc', q:'You created a Translation Job API user. Which group do you assign, and what else do you do?', o:['Only TRANSLATION_API_USERS, then turn on Translation API in Customer Access Management','All the customer\'s groups, nothing else','TRANSLATION_API_USERS and the Reviewers group','No group, just turn on LiveEdit'], a:0, w:'Role Customer Employee, the WebCATT Server, only the TRANSLATION_API_USERS group. Then Customer Access Management > the customer > the user > the project > Translation API ON.'},
  {t:51, k:'tf', q:'A re-enabled user never accepted the Terms. To save time, you can accept the Terms for them.', o:TF, a:1, w:'False. Never accept the Terms for a user. Check Enabled, leave the User Status Inactive, and resend the invite with the envelope. Once they accept, the account becomes active again.'},
+ {t:52, k:'mc', q:'A Standard customer case is waiting on the customer. When do you follow up?', o:['On the due date, never after it','Whenever you have time that week','The day after the due date','Only when the customer writes back'], a:0, w:'Follow up on the due date. A case should never sit overdue.'},
+ {t:52, k:'mc', q:'You sent the 1st follow-up on a Spike case as a Post. Where do you move the due date?', o:['4 business days out, skipping weekends and US holidays','1 week out','The next business day','1 month from the case\'s created date'], a:0, w:'Spike and customer-created Standard cases: +4 business days. Count business days only.'},
+ {t:52, k:'mc', q:'A QA Automation case needs the 2nd follow-up. The case was created Nov 10. What do you do?', o:['Email the customer with the CXM CC\'d, and set the due date to Dec 10','Post on the case and move the due date 1 week','Send it straight back to QA to close','Email the customer and move the due date 4 business days'], a:0, w:'2nd follow-up for QA Automation: an email with the CXM CC\'d, due 1 month from the created date. When due, send it back to QA.'},
+ {t:52, k:'tf', q:'The customer says their dev team is looking into it. You extend the due date 3 business days.', o:TF, a:1, w:'False. Extend 2 weeks. Dev teams usually need more time to review.'},
 ];
 
 </script>
